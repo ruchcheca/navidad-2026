@@ -1,0 +1,16 @@
+{
+  "name": "lote-navidad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web para que el equipo elija su lote de Navidad",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test",
+    "publicar": "node --test && git push origin main && git subtree push --prefix public origin gh-pages"
+  }
+}

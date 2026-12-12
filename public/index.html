@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1120">
+  <title>Felices fiestas · Belender</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- 1. Animación de bienvenida -->
+  <section id="intro" class="intro" aria-label="Felices fiestas y feliz año nuevo">
+    <div class="intro__contenido">
+      <span class="intro__estrella" aria-hidden="true">✦</span>
+      <h1 class="intro__titulo" data-letras>Felices fiestas</h1>
+      <p class="intro__subtitulo">y feliz año nuevo <strong>2027</strong></p>
+    </div>
+    <button type="button" id="saltar-intro" class="intro__saltar">Saltar intro</button>
+  </section>
+
+  <div id="app" class="app" hidden>
+    <header class="cabecera">
+      <img class="cabecera__logo" src="img/logo-belender.png" alt="Belender" width="1080" height="240">
+    </header>
+
+    <main>
+      <!-- 2. Mensaje y elección de país -->
+      <section class="paso" data-paso="mensaje" hidden>
+        <div class="mensaje">
+          <blockquote class="cita" tabindex="-1" data-foco>
+            <p>Hay un dicho que dice: <span class="cita__frase">«Solo, se avanza más rápido. Pero en equipo se llega más lejos»</span>.</p>
+          </blockquote>
+          <p class="mensaje__texto">Con este equipo, por fin entiendo el sentido de esta frase 😉</p>
+
+          <h2 class="paises__titulo">Elige tu país</h2>
+          <div class="paises">
+            <button type="button" class="pais" data-pais="argentina">
+              <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><circle cx="15" cy="10" r="2.2" fill="#f6b40e"/></svg>
+              Argentina
+            </button>
+            <button type="button" class="pais" data-pais="espana">
+              <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>
+              España
+            </button>
+            <button type="button" class="pais" data-pais="venezuela">
+              <svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#cf142b"/><rect width="30" height="13.33" fill="#00247d"/><rect width="30" height="6.67" fill="#ffcc00"/><g fill="#fff"><circle cx="10.3" cy="12.29" r=".6"/><circle cx="11.17" cy="10.79" r=".6"/><circle cx="12.5" cy="9.67" r=".6"/><circle cx="14.13" cy="9.08" r=".6"/><circle cx="15.87" cy="9.08" r=".6"/><circle cx="17.5" cy="9.67" r=".6"/><circle cx="18.83" cy="10.79" r=".6"/><circle cx="19.7" cy="12.29" r=".6"/></g></svg>
+              Venezuela
+            </button>
+          </div>
+          <p class="mensaje__pie">En el año de la IA, powered by Claude</p>
+        </div>
+      </section>
+
+      <!-- 3. Tienda -->
+      <section class="paso" data-paso="tienda" hidden>
+        <button type="button" class="volver" data-volver="mensaje">← Cambiar país</button>
+        <p class="paso__etiqueta" id="tienda-pais"></p>
+        <h1 class="paso__titulo" tabindex="-1" data-foco>Elige tu lote de Navidad</h1>
+        <p class="paso__intro">Elige el lote de Navidad que más te guste y te lo enviaremos a tu domicilio. Selecciona una opción y pulsa «Continuar».</p>
+
+        <div class="productos" id="productos" role="radiogroup" aria-label="Lotes de Navidad"></div>
+
+        <div class="carrito">
+          <div class="carrito__dentro">
+            <div class="carrito__resumen">
+              <span class="carrito__icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7.5h13l-1.2 12.5H6.7z"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/></svg>
+                <span class="carrito__contador" id="carrito-contador">0</span>
+              </span>
+              <span class="carrito__texto">
+                <small>Tu selección</small>
+                <strong id="carrito-nombre">Ningún lote seleccionado</strong>
+              </span>
+            </div>
+            <button type="button" class="boton" id="continuar" disabled>Continuar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Datos de envío -->
+      <section class="paso" data-paso="formulario" hidden>
+        <button type="button" class="volver" data-volver="tienda">← Cambiar lote</button>
+        <h1 class="paso__titulo" tabindex="-1" data-foco>¿Dónde te lo enviamos?</h1>
+        <p class="paso__intro">Indícanos a nombre de quién y a qué dirección debemos enviar tu lote.</p>
+
+        <div class="envio">
+          <aside class="resumen" aria-label="Tu lote">
+            <img id="resumen-img" class="resumen__img" src="data:," alt="" width="400" height="400">
+          </aside>
+
+          <form id="formulario" class="panel" novalidate>
+            <div class="campo">
+              <label for="nombre">Nombre y apellidos</label>
+              <input id="nombre" name="nombre" autocomplete="name" maxlength="120" required aria-describedby="nombre-error">
+              <p class="campo__error" id="nombre-error"></p>
+            </div>
+            <div class="campo">
+              <label for="direccion">Dirección completa</label>
+              <textarea id="direccion" name="direccion" rows="3" autocomplete="street-address" maxlength="300" required aria-describedby="direccion-ayuda direccion-error"></textarea>
+              <p class="campo__ayuda" id="direccion-ayuda">Calle, número, piso y puerta, y código postal.</p>
+              <p class="campo__error" id="direccion-error"></p>
+            </div>
+            <div class="fila-2">
+              <div class="campo">
+                <label for="ciudad">Ciudad</label>
+                <input id="ciudad" name="ciudad" autocomplete="address-level2" maxlength="100" required aria-describedby="ciudad-error">
+                <p class="campo__error" id="ciudad-error"></p>
+              </div>
+              <div class="campo">
+                <label for="paisEnvio">País</label>
+                <input id="paisEnvio" name="paisEnvio" autocomplete="country-name" maxlength="60" required aria-describedby="paisEnvio-error">
+                <p class="campo__error" id="paisEnvio-error"></p>
+              </div>
+            </div>
+            <p class="privacidad">Solo usaremos estos datos para enviarte el lote.</p>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button type="submit" class="boton boton--ancho" id="enviar">Enviar mi elección</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 5. Confirmación -->
+      <section class="paso" data-paso="gracias" hidden>
+        <div class="gracias">
+          <svg class="gracias__icono" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="27" width="44" height="29" rx="3" fill="#c8403a"/><rect x="6" y="18" width="52" height="12" rx="3" fill="#e0574f"/><rect x="28" y="18" width="8" height="38" fill="#e6b955"/><path d="M32 18c-3-9-15-12-15-4 0 4 7 4 15 4zm0 0c3-9 15-12 15-4 0 4-7 4-15 4z" fill="none" stroke="#e6b955" stroke-width="3" stroke-linejoin="round"/></svg>
+          <h1 class="paso__titulo" id="gracias-titulo" tabindex="-1" data-foco>¡Gracias!</h1>
+          <p class="paso__intro" id="gracias-texto"></p>
+          <p class="gracias__deseo">¡Felices fiestas y feliz 2027!</p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
