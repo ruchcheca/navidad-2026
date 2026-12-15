@@ -14,7 +14,7 @@
  * Sintaxis conservadora a propósito (sin ?. ni ??) para que se comporte igual en Apps Script.
  */
 
-const PAISES = { argentina: 'Argentina', espana: 'España', venezuela: 'Venezuela' };
+const PAISES = { argentina: 'Argentina', espana: 'España', uruguay: 'Uruguay', venezuela: 'Venezuela' };
 
 // Deben coincidir con public/validacion.js (los tests lo comprueban).
 const CAMPOS = {
@@ -40,6 +40,12 @@ const ENLACES_COMPRA = {
     'cesta-12': 'https://www.carrefour.es/supermercado/cesta-de-navidad-n-12/R-VC4AECOMM-448362/p',
     'cesta-29': 'https://www.carrefour.es/supermercado/cesta-de-navidad-n29/R-VC4AECOMM-659525/p',
     'cesta-27': 'https://www.carrefour.es/supermercado/cesta-de-navidad-n27/R-VC4AECOMM-505849/p',
+  },
+  uruguay: {
+    'sabores-unicos': 'https://www.canastasderegalointernacionales.com/regalos/Sabores_Unicos-para-uruguay.htm',
+    'alegoria-brindis': 'https://www.canastasderegalointernacionales.com/regalos/Alegoria_del_brindis-para-uruguay.htm',
+    'dulces-tentaciones':
+      'https://www.canastasderegalointernacionales.com/regalos/Dulces_Tentaciones_de_Oficina-para-uruguay.htm',
   },
   venezuela: {
     'oro-gourmet': 'https://www.canastasderegalointernacionales.com/regalos/Gourmet_Gold-para-venezuela.htm',

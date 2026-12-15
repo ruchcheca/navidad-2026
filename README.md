@@ -11,7 +11,7 @@ Navegador (GitHub Pages) ──POST──▶ Apps Script (Code.gs) ──MailApp
 ```
 
 1. Animación «Felices fiestas y feliz año nuevo 2027» (se puede saltar).
-2. Mensaje del equipo y elección de país: Argentina, España o Venezuela.
+2. Mensaje del equipo y elección de país: Argentina, España, Uruguay o Venezuela.
 3. Tienda: cada lote con su foto, nombre y «Qué contiene». Se elige uno y se pulsa «Continuar».
 4. Formulario: nombre y apellidos, dirección completa, ciudad y país (se rellena con el país elegido).
 5. Apps Script valida los datos y te envía un email con el pedido y el enlace de compra del lote. El empleado ve la pantalla de agradecimiento.
