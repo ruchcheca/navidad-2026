@@ -115,6 +115,53 @@ const LOTES_ARGENTINA = [
   },
 ];
 
+const LOTES_URUGUAY = [
+  {
+    id: 'sabores-unicos',
+    nombre: 'Sabores Únicos',
+    contenido: [
+      'Caja de chocolates importados 180 g',
+      'Caja de galletas con chispas de chocolate 100 g',
+      'Barra de chocolate con leche 100 g',
+      'Barra de chocolate oscuro 100 g',
+      'Caja de regalo',
+      'Envoltorio de regalo',
+      'Tarjeta de felicitación',
+    ],
+    imagen: 'img/uy-sabores-unicos.jpg',
+  },
+  {
+    id: 'alegoria-brindis',
+    nombre: 'Alegoría del brindis',
+    contenido: [
+      'Botella de vino tinto seco importado 750 ml',
+      'Galletas con nueces',
+      'Pasas o nueces cubiertas de chocolate',
+      'Pistachos',
+      'Caja de bombones de leche',
+      'Envoltorio de regalo',
+      'Tarjeta de felicitación',
+    ],
+    imagen: 'img/uy-alegoria-brindis.png',
+  },
+  {
+    id: 'dulces-tentaciones',
+    nombre: 'Dulces Tentaciones de Oficina',
+    contenido: [
+      'Paquete de pretzels 120 g',
+      'Caja de chocolates de leche importados 150 g',
+      'Paquete de nueces mixtas 75 g',
+      '3 barras de chocolate oscuro gourmet de 100 g cada una',
+      'Caja de galletas gourmet europeas 150 g',
+      'Caja de galletas de trigo integral 120 g',
+      'Bandeja de regalo',
+      'Envoltura de regalo',
+      'Tarjeta de felicitación',
+    ],
+    imagen: 'img/uy-dulces-tentaciones.jpg',
+  },
+];
+
 const LOTES_VENEZUELA = [
   {
     id: 'oro-gourmet',
@@ -161,6 +208,7 @@ const LOTES_VENEZUELA = [
 export const PAISES = {
   argentina: { nombre: 'Argentina', lotes: LOTES_ARGENTINA },
   espana: { nombre: 'España', lotes: LOTES_ESPANA },
+  uruguay: { nombre: 'Uruguay', lotes: LOTES_URUGUAY },
   venezuela: { nombre: 'Venezuela', lotes: LOTES_VENEZUELA },
 };
 
